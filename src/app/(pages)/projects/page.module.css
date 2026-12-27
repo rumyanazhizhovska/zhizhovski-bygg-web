@@ -207,6 +207,12 @@
   border-color: var(--color-surface);
 }
 
+.cta .primaryAction:hover {
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
 @media (max-width: 1000px) {
   .main {
     width: 100%;

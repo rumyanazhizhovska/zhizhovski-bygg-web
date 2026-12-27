@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ProjectGallery from "@/components/Projects/ProjectGallery";
 import { getProjects } from "@/data/projects";
@@ -86,10 +85,14 @@ export default async function Projects() {
           <p className={styles.eyebrow}>Har du et lignende prosjekt?</p>
           <h2>La oss se på løsningen sammen.</h2>
         </div>
-        <Link href="/contact" className={styles.primaryAction}>
+        <Button
+          href="/contact"
+          buttonStyle="secondary"
+          className={styles.primaryAction}
+        >
           Få gratis befaring
           <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
+        </Button>
       </section>
     </main>
   );
