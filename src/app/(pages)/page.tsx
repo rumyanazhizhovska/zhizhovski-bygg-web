@@ -19,7 +19,10 @@ type HomePagePicture = {
 };
 
 export default async function Home() {
-  const homePagePicture = await client.fetch<HomePagePicture | null>(homePagePictureQuery);
+  const homePagePicture = await client.fetch<HomePagePicture | null>(homePagePictureQuery, {}, {
+    perspective: "published",
+    cache: "no-store",
+  });
 
   return (
     <main className={styles.main}>

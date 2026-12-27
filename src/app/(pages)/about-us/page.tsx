@@ -19,7 +19,7 @@ const pageBeginningQuery = defineQuery(`
         title1,
         title2,
         description,
-        image{
+        "image": image[0]{
           asset->{url}
         }
     }, {
@@ -43,14 +43,17 @@ const ourHistoryQuery = defineQuery(`
 `);
 
 const sectionQuery = defineQuery(`
-    coalesce(*[_type == "aboutUsSectionType"][0].sections[]{
-        _key,
+    coalesce(*[_type == "aboutUsSectionType"][0]{
         title,
         description,
-        image{
+        "image": image[0]{
           asset->{url}
         }
-    }, [])
+    }, {
+        "title": null,
+        "description": null,
+        "image": null
+    })
 `);
 
 const principlesQuery = defineQuery(`
@@ -66,6 +69,12 @@ type PageBeginning = {
   title2: string | null;
   description: string | null;
   image: { asset: { url: string } } | null;
+};
+
+type Section = {
+  title: string | null;
+  description: string | null;
+  image: { asset: { url: string } | null } | null;
 };
 
 type Principle = {
@@ -85,7 +94,7 @@ export default async function AboutUs() {
     cache: "no-store",
   });
 
-  const sections = await client.fetch(sectionQuery, {}, {
+  const section = await client.fetch<Section>(sectionQuery, {}, {
     perspective: "published",
     cache: "no-store",
   });
@@ -170,7 +179,7 @@ export default async function AboutUs() {
       <section className={styles.approach} aria-labelledby="approach-title">
         <div className={styles.workshopPhoto}>
           <Image
-            src={sections.image?.asset?.url ?? "/about/workshop.jpg"}
+            src={section.image?.asset?.url ?? "/about/workshop.jpg"}
             alt="Snekker som måler og tilpasser treverk i verkstedet"
             fill
             sizes="(max-width: 800px) 100vw, 50vw"
@@ -179,9 +188,9 @@ export default async function AboutUs() {
         </div>
         <div className={styles.approachContent}>
           <p className={styles.eyebrow}>Måten vi jobber på</p>
-          <h2 id="approach-title">{sections.title}</h2>
+          <h2 id="approach-title">{section.title}</h2>
           <p className={styles.intro}>
-            {sections.description}
+            {section.description}
           </p>
           <ul className={styles.services} aria-label="Våre fagområder">
             <li>Snekkerarbeid</li>
