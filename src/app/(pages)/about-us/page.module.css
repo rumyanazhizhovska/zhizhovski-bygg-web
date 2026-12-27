@@ -8,7 +8,15 @@
   grid-template-columns: 54% 46%;
 }
 .heroContent {
-  padding: 9.75rem 4.5rem 8rem var(--about-gutter);
+  /* Same start position as the header on the other pages. */
+  padding: 1.25rem 4.5rem 8rem
+    max(2rem, calc((100vw - var(--page-width)) / 2));
+}
+.hero .eyebrow {
+  margin-bottom: 1.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  line-height: normal;
 }
 .eyebrow {
   color: var(--color-accent);
@@ -20,7 +28,6 @@
   text-transform: uppercase;
 }
 .hero h1 {
-  margin-top: 1.75rem;
   font-size: clamp(3.5rem, 6.1vw, 6rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -326,7 +333,7 @@
 }
 @media (max-width: 1100px) {
   .heroContent {
-    padding-block: 6rem;
+    padding-bottom: 6rem;
     padding-right: 2.5rem;
   }
   .approachContent {
@@ -348,7 +355,7 @@
     grid-template-columns: 1fr;
   }
   .heroContent {
-    padding: 4.5rem 1.5rem 4rem;
+    padding: 1.25rem 2rem 4rem;
   }
   .hero h1 {
     max-width: 36rem;
