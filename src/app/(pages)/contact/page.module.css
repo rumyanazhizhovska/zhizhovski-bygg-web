@@ -107,6 +107,11 @@
   .container {
     grid-template-columns: 1fr;
     margin-bottom: 5rem;
+    padding-inline: 2rem;
+  }
+
+  .container h1 {
+    font-size: clamp(2.25rem, 11vw, 3rem);
   }
 
 }
