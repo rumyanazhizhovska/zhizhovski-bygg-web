@@ -70,8 +70,8 @@
   color: var(--color-ink);
   font-size: clamp(3.2rem, 7.5vw, 7.5rem);
   font-weight: 620;
-  letter-spacing: -0.065em;
-  line-height: 0.88;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .header h1 span {
@@ -154,7 +154,7 @@
   color: var(--color-ink);
   font-size: 1.6rem;
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 
 .systemCard > p {
@@ -190,7 +190,7 @@
   max-width: 18ch;
   font-size: clamp(2rem, 4vw, 4rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 

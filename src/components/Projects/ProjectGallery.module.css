@@ -46,10 +46,10 @@
 .categoryHeader h2 {
   max-width: 15ch;
   color: var(--color-ink);
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(1.75rem, 5vw, 5rem);
   font-weight: 620;
-  letter-spacing: -0.055em;
-  line-height: 0.95;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .categoryHeader > p {
@@ -134,7 +134,7 @@
   color: var(--color-ink);
   font-size: clamp(1.45rem, 2.5vw, 2.25rem);
   font-weight: 620;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   line-height: 1.1;
 }
 

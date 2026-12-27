@@ -64,10 +64,10 @@
 .container h1 {
   max-width: 14ch;
   color: var(--color-ink);
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2.6rem, 7vw, 7rem);
   font-weight: 620;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .intro {
@@ -129,7 +129,7 @@
   color: var(--color-ink);
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 
 @media (max-width: 1000px) {
