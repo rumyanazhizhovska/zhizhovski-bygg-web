@@ -44,6 +44,14 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   });
 });
 
+export function getProjectAnchorId(projectId: string) {
+  return `prosjekt-${projectId}`;
+}
+
+export function getProjectHref(projectId: string) {
+  return `/projects#${getProjectAnchorId(projectId)}`;
+}
+
 export async function getFeaturedProjectsForCategory(categoryId: string) {
   return (await getProjects()).filter(
     (project) => project.ongoingCategoryId === categoryId,

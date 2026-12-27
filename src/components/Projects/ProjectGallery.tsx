@@ -1,17 +1,46 @@
 import SectionNavigation from "@/components/SectionNavigation/SectionNavigation";
 import type { SectionNavigationItem } from "@/components/SectionNavigation/types";
 import {
+  getProjectAnchorId,
   getFeaturedProjectsForCategory,
   getProjectsForService,
 } from "@/data/projects";
 import { getServicesByIds, getServices } from "@/data/services";
+import type { Project, ServiceCategory } from "@/types/portfolio";
 import ProjectCard from "./ProjectCard";
 import styles from "./ProjectGallery.module.css";
 
 const MINIMUM_PROJECT_SLOTS = 2;
 
+/**
+ * A project is listed under every service it covers. Only its first card gets
+ * the anchor, so that links such as those on the homepage map have one target.
+ */
+async function getAnchorSections(categories: readonly ServiceCategory[]) {
+  const sections = new Map<string, string>();
+  const addFirst = (projects: Project[], sectionId: string) => {
+    for (const { id } of projects) {
+      if (!sections.has(id)) sections.set(id, sectionId);
+    }
+  };
+
+  for (const category of categories) {
+    addFirst(await getFeaturedProjectsForCategory(category.id), category.id);
+    for (const service of category.services) {
+      addFirst(await getProjectsForService(service.id), service.id);
+    }
+  }
+
+  return sections;
+}
+
 export default async function ProjectGallery() {
   const categories = await getServices();
+  const anchorSections = await getAnchorSections(categories);
+  const getAnchorId = (projectId: string, sectionId: string) =>
+    anchorSections.get(projectId) === sectionId
+      ? getProjectAnchorId(projectId)
+      : undefined;
   const navigationSections: SectionNavigationItem[] = categories.map(
   ({ id, title, description }) => ({ id, title, description }),
   );
@@ -54,6 +83,7 @@ export default async function ProjectGallery() {
                       {categoryProjects.map((project, projectIndex) => (
                         <ProjectCard
                           key={project.id}
+                          anchorId={getAnchorId(project.id, category.id)}
                           project={project}
                           relatedServices={getServicesByIds(project.serviceIds)}
                           slotIndex={projectIndex}
@@ -102,6 +132,7 @@ export default async function ProjectGallery() {
                             {serviceProjects.map((project, projectIndex) => (
                               <ProjectCard
                                 key={project.id}
+                                anchorId={getAnchorId(project.id, service.id)}
                                 project={project}
                                 relatedServices={getServicesByIds(
                                   project.serviceIds,

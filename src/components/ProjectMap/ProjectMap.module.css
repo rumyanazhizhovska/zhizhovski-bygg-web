@@ -1,0 +1,128 @@
+.section {
+  width: min(100% - 4rem, var(--page-width));
+  margin-inline: auto;
+  margin-bottom: clamp(5rem, 8vw, 8rem);
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header h2 {
+  color: var(--color-ink);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.header p {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: var(--color-body);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  height: 36rem;
+  border: 1px solid var(--color-line);
+}
+
+.list {
+  overflow-y: auto;
+  list-style: none;
+  background: var(--color-surface);
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.list a {
+  display: block;
+  padding: 0.85rem 1.25rem;
+  border-left: 3px solid transparent;
+}
+
+.list a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.list .activeLink {
+  background: var(--color-surface-alt);
+  border-left-color: var(--color-accent);
+}
+
+.list strong,
+.tooltip strong {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.list span,
+.tooltip span {
+  color: var(--color-body);
+  font-size: 0.9rem;
+}
+
+/* `isolation` keeps Leaflet's z-indexes below the fixed site header. */
+.map {
+  isolation: isolate;
+  min-height: 0;
+  background: var(--color-surface-alt);
+  font: inherit;
+}
+
+.pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  border: 3px solid var(--color-surface);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: -2px 2px 5px rgb(18 37 51 / 0.35);
+  transform: rotate(-45deg);
+  transition:
+    background-color 150ms ease,
+    scale 150ms ease;
+}
+
+.activePin::before {
+  background: var(--color-bulgarian-red);
+  scale: 1.2;
+}
+
+.pin:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.map .tooltip {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .map {
+    order: -1;
+    height: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin::before {
+    transition: none;
+  }
+}

@@ -5,6 +5,7 @@ import ProjectMedia from "./ProjectMedia";
 import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
+  anchorId?: string;
   project?: Project;
   relatedServices?: readonly ServiceItem[];
   serviceTitle?: string;
@@ -12,6 +13,7 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({
+  anchorId,
   project,
   relatedServices = [],
   serviceTitle,
@@ -24,6 +26,7 @@ export default function ProjectCard({
 
   return (
     <article
+      id={anchorId}
       className={`${styles.card} ${isPlaceholder ? styles.placeholderCard : ""}`}
     >
       <ProjectMedia
