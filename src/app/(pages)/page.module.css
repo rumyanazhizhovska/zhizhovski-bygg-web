@@ -70,8 +70,8 @@
   color: var(--color-ink);
   font-size: clamp(3.2rem, 7.5vw, 7.5rem);
   font-weight: 620;
-  letter-spacing: -0.065em;
-  line-height: 0.88;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .header h1 span {
@@ -164,8 +164,8 @@
   color: var(--color-ink);
   font-size: clamp(2.75rem, 5.5vw, 5.5rem);
   font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.06em;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   position: relative;
   padding-bottom: 0.2rem;

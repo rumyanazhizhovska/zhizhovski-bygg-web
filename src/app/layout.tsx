@@ -1,11 +1,24 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next";
+import { Bitter, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { SanityLive } from "@/sanity/live";
 import React from "react";
+
+const headingFont = Bitter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-bitter",
+  display: "swap",
+});
+
+const bodyFont = Source_Sans_3({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-source-sans",
+  display: "swap",
+});
 
 const baseUrl = "https://zhizhovskibygg.no";
 const siteName = "Zhizhovski bygg";
@@ -117,7 +130,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <html lang="nb">
+      <html lang="nb" className={`${headingFont.variable} ${bodyFont.variable}`}>
         <body>
           <script
             type="application/ld+json"

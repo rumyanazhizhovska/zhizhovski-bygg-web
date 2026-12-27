@@ -86,8 +86,8 @@
   color: var(--color-ink);
   font-size: clamp(3rem, 7vw, 7rem);
   font-weight: 620;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .intro {

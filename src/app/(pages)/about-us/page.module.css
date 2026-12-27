@@ -12,6 +12,7 @@
 }
 .eyebrow {
   color: var(--color-accent);
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -22,8 +23,8 @@
   margin-top: 1.75rem;
   font-size: clamp(3.5rem, 6.1vw, 6rem);
   font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 0.94;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 .hero h1 span {
   display: block;
@@ -155,7 +156,7 @@
   font-size: clamp(2.5rem, 5.4vw, 4.5rem);
   font-weight: 600;
   line-height: 1.03;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
 }
 .story h2 {
   margin-top: 1.8rem;
@@ -264,7 +265,7 @@
 .principle h3 {
   font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 .principle p {
   margin-top: 1.5rem;
@@ -282,7 +283,7 @@
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 .promise figcaption {
   margin-top: 2.75rem;
