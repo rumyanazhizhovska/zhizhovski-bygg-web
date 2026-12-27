@@ -141,9 +141,20 @@
   .container {
     grid-template-columns: 1fr;
     margin-bottom: 5rem;
+    padding-inline: 2rem;
   }
 
   .summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: min(100%, 30rem);
+  }
+
+  .summary div {
+    min-width: 0;
+    padding: 1rem 0.75rem;
+  }
+
+  .summary dt {
+    letter-spacing: 0.04em;
   }
 }

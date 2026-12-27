@@ -33,7 +33,7 @@ export default async function Home() {
             <h1 id="home-title">
               Velkommen. 
               <span>
-                Zhovski Bygg
+                Zhizhovski Bygg
               </span>
             </h1>
             <p className={styles.intro}>
