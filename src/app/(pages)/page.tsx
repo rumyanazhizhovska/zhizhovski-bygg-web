@@ -1,5 +1,7 @@
 import InfoCards from "@/components/InfoCard/InfoCards";
+import ProjectMap from "@/components/ProjectMap/ProjectMap";
 import Image from "next/image";
+import { Suspense } from "react";
 import styles from "./page.module.css";
 import GoogleReviewsLink from "@/components/Reviews/GoogleReviewsLink";
 import Button from "@/components/Button/Button";
@@ -73,6 +75,9 @@ export default async function Home() {
         </h2>
         <InfoCards />
       </section>
+      <Suspense fallback={null}>
+        <ProjectMap />
+      </Suspense>
     </main>
   );
 }
